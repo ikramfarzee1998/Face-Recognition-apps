@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition Attendance</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        img { border: 3px solid #333; border-radius: 10px; }
+        form { margin-top: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+        table { border-collapse: collapse; margin: 20px auto; }
+        th, td { border: 1px solid #333; padding: 8px 12px; }
+    </style>
+</head>
+<body>
+    <h1>Face Recognition Attendance</h1>
+
+    <!-- Live Video -->
+    <img src="{{ url_for('video_feed') }}" width="640" height="480">
+
+    <!-- Punch Card Buttons -->
+    <form method="POST" action="{{ url_for('log_action') }}">
+        <button type="submit" name="action" value="IN">Check In</button>
+        <button type="submit" name="action" value="OUT">Check Out</button>
+    </form>
+
+    <!-- Save Attendance to Excel -->
+    <form action="{{ url_for('save_excel') }}" method="get">
+        <button type="submit">Save Attendance to Excel</button>
+    </form>
+
+    <!-- Register New Face -->
+    <a href="{{ url_for('register') }}">Register New Face</a>
+
+    <!-- Attendance Logs Table -->
+    <h2>Attendance Logs</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Action</th>
+            <th>Timestamp</th>
+        </tr>
+        {% for name, action, timestamp in logs %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ action }}</td>
+            <td>{{ timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
